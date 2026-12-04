@@ -1,4 +1,7 @@
 """FastAPI service for the Scam Detector academic prototype."""
+from dotenv import load_dotenv
+
+load_dotenv()
 import base64
 import hashlib
 import hmac
