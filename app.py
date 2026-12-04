@@ -3,7 +3,16 @@ import requests
 import pandas as pd
 import streamlit as st
 
-API = (os.getenv("API_BASE_URL") or st.secrets.get("API_BASE_URL", "http://127.0.0.1:8000")).rstrip("/")
+try:
+    secret_api_url = st.secrets.get("API_BASE_URL", "")
+except Exception:
+    secret_api_url = ""
+
+API = (
+    os.getenv("API_BASE_URL")
+    or secret_api_url
+    or "http://127.0.0.1:8000"
+).rstrip("/")
 st.set_page_config(page_title="Sentinel | Scam Detector", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
 
 st.markdown(r"""
