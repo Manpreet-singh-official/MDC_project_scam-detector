@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: scam-detector-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: TOKEN_TTL_HOURS
+        value: "12"
+      - key: SQLITE_DB_PATH
+        value: data/scam_detector.db
